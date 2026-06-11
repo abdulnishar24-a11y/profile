@@ -1,0 +1,456 @@
+style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { background: transparent; }
+
+  .profile-wrap {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 30%, #a8a8a8 60%, #d4d4d4 100%);
+    min-height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1rem;
+  }
+
+  .leaf {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 1;
+    animation: leafFly linear infinite;
+  }
+
+  .leaf svg { width: 100%; height: 100%; }
+
+  @keyframes leafFly {
+    0%   { transform: translateY(110vh) rotate(0deg) translateX(0px); opacity: 0; }
+    5%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg) translateX(var(--drift)); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 24px;
+    backdrop-filter: blur(6px);
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a2a2a, #555);
+    border: 4px solid #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #e0e0e0;
+    flex-shrink: 0;
+    position: relative;
+    animation: avatarPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes avatarPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(150,150,150,0.5); }
+    50% { box-shadow: 0 0 0 14px rgba(150,150,150,0); }
+  }
+
+  .hero-text h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .hero-text .title-tag {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #444;
+    margin-top: 0.25rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(0,0,0,0.12);
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #222;
+    letter-spacing: 0.05em;
+  }
+
+  .badge.green { background: rgba(80,180,80,0.25); border-color: #4caf50; color: #1b5e20; }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1.5px solid rgba(0,0,0,0.15);
+  }
+
+  .intro-box {
+    background: rgba(0,0,0,0.06);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.8rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #2a2a2a;
+    border-left: 4px solid #777;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .project-card {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 16px;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .proj-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .proj-icon i { font-size: 1.6rem; }
+
+  .proj-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+
+  .proj-desc {
+    font-size: 0.8rem;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .bp-tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: rgba(0,100,0,0.12);
+    border: 1px solid #4caf50;
+    color: #1b5e20;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .idea-card {
+    background: rgba(0,0,0,0.07);
+    border-radius: 14px;
+    padding: 1rem;
+    border: 1px dashed rgba(0,0,0,0.2);
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .idea-card:hover { background: rgba(0,0,0,0.12); }
+
+  .idea-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: rgba(0,0,0,0.2);
+    margin-bottom: 0.3rem;
+  }
+
+  .idea-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #1a1a1a;
+    margin-bottom: 0.25rem;
+  }
+
+  .idea-desc {
+    font-size: 0.78rem;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.8rem;
+  }
+
+  .skill-chip {
+    background: rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.18);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #222;
+    transition: background 0.2s;
+  }
+
+  .skill-chip:hover { background: rgba(0,0,0,0.18); }
+
+  .footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(0,0,0,0.15);
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .animated-bar {
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #4caf50, #81c784, #4caf50);
+    background-size: 200%;
+    animation: barSlide 2.5s linear infinite;
+    margin-bottom: 1.8rem;
+    border-radius: 4px;
+  }
+
+  @keyframes barSlide {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+</style>
+
+<div class="profile-wrap" id="wrap">
+
+  <div class="card">
+    <div class="animated-bar"></div>
+
+    <div class="hero">
+      <div class="avatar">AN</div>
+      <div class="hero-text">
+        <h1>Abdul Nishar</h1>
+        <div class="title-tag">IT Developer &amp; Innovator</div>
+        <div class="badge-row">
+          <span class="badge">Age 18</span>
+          <span class="badge green"><i class="ti ti-leaf" aria-hidden="true"></i> Full Stack</span>
+          <span class="badge">Tamil Nadu, IN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Self Introduction</div>
+    <div class="intro-box">
+      Hi! I'm <strong>Abdul Nishar</strong>, an 18-year-old passionate IT developer from Tamil Nadu, India. I love building digital solutions that make real-world impact — from smart web apps to AI-driven systems. I'm driven by curiosity, fuelled by code, and committed to turning creative ideas into working products. Currently exploring full-stack development, UI/UX design, and cutting-edge AI integrations. Always learning, always building.
+    </div>
+
+    <div class="section-title">5 Project Blueprints</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="proj-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+        <div class="proj-title">AI Study Buddy</div>
+        <div class="proj-desc">Personalized AI tutor that adapts to each student's learning speed using NLP and spaced repetition algorithms.</div>
+        <span class="bp-tag">Blueprint #1</span>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon"><i class="ti ti-building-hospital" aria-hidden="true"></i></div>
+        <div class="proj-title">Smart Health Portal</div>
+        <div class="proj-desc">Unified patient management system with real-time doctor-patient chat, prescription tracking, and health analytics.</div>
+        <span class="bp-tag">Blueprint #2</span>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+        <div class="proj-title">Rural E-Commerce Hub</div>
+        <div class="proj-desc">Bilingual marketplace for rural artisans to sell handmade goods globally with integrated logistics and UPI payments.</div>
+        <span class="bp-tag">Blueprint #3</span>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+        <div class="proj-title">CyberSafe Monitor</div>
+        <div class="proj-desc">Real-time network threat detection dashboard for small businesses using ML anomaly detection and auto-alerts.</div>
+        <span class="bp-tag">Blueprint #4</span>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon"><i class="ti ti-plant" aria-hidden="true"></i></div>
+        <div class="proj-title">AgriSmart IoT</div>
+        <div class="proj-desc">IoT-powered crop monitoring system giving farmers soil data, weather forecasts, and auto-irrigation control via mobile.</div>
+        <span class="bp-tag">Blueprint #5</span>
+      </div>
+
+    </div>
+
+    <div class="section-title">5 Big Ideas</div>
+    <div class="ideas-grid">
+      <div class="idea-card">
+        <div class="idea-num">01</div>
+        <div class="idea-title">Offline-First India</div>
+        <div class="idea-desc">Apps that fully function without internet for users in low-connectivity rural zones.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">02</div>
+        <div class="idea-title">Voice-Coded Dev Tools</div>
+        <div class="idea-desc">Write and debug code entirely by voice — accessibility for visually impaired developers.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">03</div>
+        <div class="idea-title">Blockchain Certificates</div>
+        <div class="idea-desc">Tamper-proof academic and skill certificates stored on a public blockchain for instant verification.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">04</div>
+        <div class="idea-title">Green Code Movement</div>
+        <div class="idea-desc">Tools that measure and minimize carbon footprint of software applications and server usage.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">05</div>
+        <div class="idea-title">AI Mental Wellness</div>
+        <div class="idea-desc">Emotion-aware chatbot that detects burnout in students and recommends micro wellness activities.</div>
+      </div>
+    </div>
+
+    <div class="section-title">Skills &amp; Stack</div>
+    <div class="skills-row">
+      <span class="skill-chip">HTML / CSS</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">React</span>
+      <span class="skill-chip">Node.js</span>
+      <span class="skill-chip">MySQL</span>
+      <span class="skill-chip">UI/UX Design</span>
+      <span class="skill-chip">IoT</span>
+      <span class="skill-chip">AI / ML</span>
+      <span class="skill-chip">Git &amp; GitHub</span>
+    </div>
+
+    <div class="footer-bar">
+      <span><i class="ti ti-map-pin" aria-hidden="true"></i> Tamil Nadu, India</span>
+      <span><i class="ti ti-calendar" aria-hidden="true"></i> Born 2006 — Age 18</span>
+      <span style="color:#2e7d32; font-weight:700;"><i class="ti ti-leaf" aria-hidden="true"></i> Open to Collaborate</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wrap = document.getElementById('wrap');
+  const N = 50;
+
+  for (let i = 0; i < N; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+
+    const size = 12 + Math.random() * 14;
+    const left = Math.random() * 100;
+    const dur = 6 + Math.random() * 10;
+    const delay = Math.random() * 12;
+    const drift = (Math.random() - 0.5) * 120;
+    const shade = Math.floor(60 + Math.random() * 140);
+    const g = `rgb(${Math.floor(shade*0.3)}, ${shade}, ${Math.floor(shade*0.3)})`;
+
+    leaf.style.cssText = `
+      left: ${left}%;
+      bottom: -5%;
+      width: ${size}px;
+      height: ${size}px;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+      --drift: ${drift}px;
+    `;
+
+    const type = Math.floor(Math.random() * 3);
+    if (type === 0) {
+      leaf.innerHTML = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 2 C14 2 18 6 18 10 C18 16 10 18 10 18 C10 18 2 16 2 10 C2 6 6 2 10 2Z" fill="${g}" opacity="0.85"/>
+        <line x1="10" y1="2" x2="10" y2="18" stroke="${g}" stroke-width="0.8" opacity="0.5"/>
+      </svg>`;
+    } else if (type === 1) {
+      leaf.innerHTML = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 1 C16 4 18 10 15 16 C12 20 10 19 10 19 C10 19 8 20 5 16 C2 10 4 4 10 1Z" fill="${g}" opacity="0.85"/>
+        <line x1="10" y1="1" x2="10" y2="19" stroke="${g}" stroke-width="0.8" opacity="0.4"/>
+      </svg>`;
+    } else {
+      leaf.innerHTML = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="10" cy="10" rx="5" ry="9" fill="${g}" opacity="0.8" transform="rotate(${Math.random()*40-20} 10 10)"/>
+      </svg>`;
+    }
+
+    wrap.appendChild(leaf);
+  }
+</script>
